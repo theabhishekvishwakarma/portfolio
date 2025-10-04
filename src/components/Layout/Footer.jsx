@@ -46,7 +46,7 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
             >
               <h3 className="text-2xl font-bold gradient-text mb-4">
-                Your Name
+                Abhishek Vishwakarma
               </h3>
               <p className="text-gray-400 mb-6 max-w-md">
                 Creative Developer & Video Editor passionate about building 
@@ -107,8 +107,8 @@ const Footer = () => {
             >
               <h4 className="text-lg font-semibold text-white mb-4">Get In Touch</h4>
               <div className="space-y-2 text-gray-400">
-                <p>📧 your.email@example.com</p>
-                <p>📱 +1 (555) 123-4567</p>
+                <p>📧 abhishekvish3947@gmail.com</p>
+                <p>📱 +91 9321535540</p>
                 <p>📍 Your City, Country</p>
               </div>
             </motion.div>

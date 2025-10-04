@@ -235,7 +235,9 @@ const Hero = () => {
             }}
           >
             {/* Holographic Ring */}
-            <div className="absolute inset-0 rounded-full border-4 border-transparent bg-gradient-to-r from-primary-500 via-purple-500 to-cyan-500 animate-spin-slow opacity-70"></div>
+            <div className="absolute inset-0 rounded-full border-4 border-transparent bg-gradient-to-r from-primary-500 via-purple-500 to-cyan-500 animate-spin-slow opacity-70">
+              
+            </div>
             
             {/* Main Avatar */}
             <div className="relative w-full h-full bg-gradient-to-br from-dark-700 to-dark-900 rounded-full border-4 border-primary-500/30 overflow-hidden backdrop-blur-sm">
