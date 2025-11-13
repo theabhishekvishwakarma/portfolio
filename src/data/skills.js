@@ -11,7 +11,7 @@ export const skills = {
   ],
   videoEditing: [
     { name: "DaVinci Resolve", level: 78, category: "color" },
-    { name: "Adobe Premiere Pro", level: 30, category: "editing" },
+    { name: "Adobe Premiere Pro", level: 50, category: "editing" },
     
     
   ]

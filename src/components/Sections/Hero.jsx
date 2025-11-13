@@ -234,17 +234,7 @@ const Hero = () => {
               delay: 0.2
             }}
           >
-            {/* Holographic Ring */}
-            <div className="absolute inset-0 rounded-full border-4 border-transparent bg-gradient-to-r from-primary-500 via-purple-500 to-cyan-500 animate-spin-slow opacity-70">
-              
-            </div>
-            
-            {/* Main Avatar */}
-            <div className="relative w-full h-full bg-gradient-to-br from-dark-700 to-dark-900 rounded-full border-4 border-primary-500/30 overflow-hidden backdrop-blur-sm">
-              <div className="w-full h-full bg-gradient-to-br from-primary-600/20 to-purple-600/20 flex items-center justify-center">
-                <span className="text-2xl md:text-3xl text-white font-bold">AV</span>
-              </div>
-            </div>
+           
 
             {/* Floating Elements Around Avatar */}
             <motion.div
@@ -380,8 +370,8 @@ const Hero = () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
                 {[
                   { number: '50+', label: 'Projects', emoji: '🚀' },
-                  { number: '3+', label: 'Years Exp', emoji: '💼' },
-                  { number: '25+', label: 'Clients', emoji: '😊' },
+                  { number: '2+', label: 'Years Exp', emoji: '💼' },
+                  { number: '10+', label: 'Clients', emoji: '😊' },
                   { number: '100%', label: 'Satisfaction', emoji: '⭐' }
                 ].map((stat, index) => (
                   <motion.div

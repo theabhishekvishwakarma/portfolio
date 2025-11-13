@@ -1,40 +1,40 @@
-import React, { useState, useRef } from 'react';
-import { useInView } from 'react-intersection-observer';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from "react";
+import { useInView } from "react-intersection-observer";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-  
+
   const formRef = useRef();
   const [ref, inView] = useInView({
     threshold: 0.3,
-    triggerOnce: true
+    triggerOnce: true,
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+
       // Reset status after 5 seconds
       setTimeout(() => setSubmitStatus(null), 5000);
     }, 2000);
@@ -45,9 +45,9 @@ const Contact = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2
-      }
-    }
+        staggerChildren: 0.2,
+      },
+    },
   };
 
   const itemVariants = {
@@ -56,30 +56,28 @@ const Contact = () => {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6
-      }
-    }
+        duration: 0.6,
+      },
+    },
   };
 
   const contactMethods = [
     {
-      icon: '📧',
-      title: 'Email',
-      value: 'your.email@example.com',
-      link: 'mailto:your.email@example.com'
+      icon: "📧",
+      title: "Email",
+      value: "abhishekvish3947@gmail.com"
     },
     {
-      icon: '📱',
-      title: 'Phone',
-      value: '+1 (555) 123-4567',
-      link: 'tel:+15551234567'
+      icon: "📱",
+      title: "Phone",
+      value: "+91 9321535540"
     },
     {
-      icon: '📍',
-      title: 'Location',
-      value: 'Your City, Country',
-      link: '#'
-    }
+      icon: "📍",
+      title: "Location",
+      value: "Mumbai,India",
+      link: "https://www.google.com/maps/place/Ghatkopar,+Sindhu+Wadi,+Ghatkopar+East,+Mumbai,+Maharashtra+400077/@19.0790435,72.8977125,15z/data=!3m1!4b1!4m6!3m5!1s0x3be7c62fab932dc5:0x2bfeeb52ce235a58!8m2!3d19.0790239!4d72.9080122!16zL20vMDJzdDRk?entry=ttu&g_ep=EgoyMDI1MTEwOS4wIKXMDSoASAFQAw%3D%3D",
+    },
   ];
 
   return (
@@ -99,28 +97,22 @@ const Contact = () => {
           className="max-w-6xl mx-auto"
         >
           {/* Section Header */}
-          <motion.div
-            variants={itemVariants}
-            className="text-center mb-16"
-          >
+          <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               Get In <span className="gradient-text">Touch</span>
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-purple-500 mx-auto mb-8"></div>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Have a project in mind or want to collaborate? 
-              I'd love to hear from you. Let's create something amazing together.
+              Have a project in mind or want to collaborate? I'd love to hear
+              from you. Let's create something amazing together.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Contact Information */}
-            <motion.div
-              variants={itemVariants}
-              className="lg:col-span-1"
-            >
+            <motion.div variants={itemVariants} className="lg:col-span-1">
               <h3 className="text-2xl font-bold text-white mb-8">Let's Talk</h3>
-              
+
               <div className="space-y-6 mb-8">
                 {contactMethods.map((method, index) => (
                   <motion.a
@@ -136,8 +128,12 @@ const Contact = () => {
                       {method.icon}
                     </div>
                     <div>
-                      <div className="font-semibold text-white">{method.title}</div>
-                      <div className="text-gray-400 text-sm">{method.value}</div>
+                      <div className="font-semibold text-white">
+                        {method.title}
+                      </div>
+                      <div className="text-gray-400 text-sm">
+                        {method.value}
+                      </div>
                     </div>
                   </motion.a>
                 ))}
@@ -145,30 +141,31 @@ const Contact = () => {
 
               {/* Social Links */}
               <div>
-                <h4 className="text-lg font-semibold text-white mb-4">Follow Me</h4>
+                <h4 className="text-lg font-semibold text-white mb-4">
+                  Follow Me
+                </h4>
                 <div className="flex gap-4">
-                  {['GitHub', 'LinkedIn', 'YouTube', 'Twitter'].map((platform) => (
-                    <motion.a
-                      key={platform}
-                      href="#"
-                      className="w-12 h-12 bg-dark-200/30 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors group"
-                      whileHover={{ scale: 1.1, y: -5 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <span className="text-lg group-hover:text-white text-gray-400">
-                        {getSocialIcon(platform)}
-                      </span>
-                    </motion.a>
-                  ))}
+                  {["GitHub", "LinkedIn", "YouTube", "Twitter"].map(
+                    (platform) => (
+                      <motion.a
+                        key={platform}
+                        href="#"
+                        className="w-12 h-12 bg-dark-200/30 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors group"
+                        whileHover={{ scale: 1.1, y: -5 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <span className="text-lg group-hover:text-white text-gray-400">
+                          {getSocialIcon(platform)}
+                        </span>
+                      </motion.a>
+                    )
+                  )}
                 </div>
               </div>
             </motion.div>
 
             {/* Contact Form */}
-            <motion.div
-              variants={itemVariants}
-              className="lg:col-span-2"
-            >
+            <motion.div variants={itemVariants} className="lg:col-span-2">
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
@@ -246,7 +243,6 @@ const Contact = () => {
                   className="w-full py-4 bg-gradient-to-r from-primary-500 to-purple-500 text-white rounded-lg font-semibold text-lg relative overflow-hidden group"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  
                 >
                   <span className="relative z-10">
                     {isSubmitting ? (
@@ -254,25 +250,27 @@ const Contact = () => {
                         <motion.span
                           className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                           animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
                         />
                         Sending...
                       </span>
                     ) : (
-                      'Send Message'
+                      "Send Message"
                     )}
                   </span>
-                  
+
                   {!isSubmitting && (
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-primary-600 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"
-                    />
+                    <motion.div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
                   )}
                 </motion.button>
 
                 {/* Success Message */}
                 <AnimatePresence>
-                  {submitStatus === 'success' && (
+                  {submitStatus === "success" && (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -295,12 +293,12 @@ const Contact = () => {
 // Helper function for social icons
 const getSocialIcon = (platform) => {
   const icons = {
-    'GitHub': '🐙',
-    'LinkedIn': '💼',
-    'YouTube': '📺',
-    'Twitter': '🐦'
+    GitHub: "🐙",
+    LinkedIn: "💼",
+    YouTube: "📺",
+    Twitter: "🐦",
   };
-  return icons[platform] || '🔗';
+  return icons[platform] || "🔗";
 };
 
 export default Contact;
