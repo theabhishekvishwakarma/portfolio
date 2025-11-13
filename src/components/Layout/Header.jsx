@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,22 +10,25 @@ const Header = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Projects", href: "#projects" },
+    { name: "Contact", href: "#contact" },
   ];
 
+  // In src/components/Layout/Header.jsx
   const scrollToSection = (href) => {
-    const element = document.querySelector(href);
+    // Remove the # from href for HashRouter
+    const sectionId = href.replace("#", "");
+    const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
     setIsMobileMenuOpen(false);
   };
@@ -33,7 +36,9 @@ const Header = () => {
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled ? 'bg-dark-900/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
+        isScrolled
+          ? "bg-dark-900/80 backdrop-blur-md shadow-lg"
+          : "bg-transparent"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -65,7 +70,7 @@ const Header = () => {
                 {item.name}
                 <motion.span
                   className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500"
-                  whileHover={{ width: '100%' }}
+                  whileHover={{ width: "100%" }}
                   transition={{ duration: 0.3 }}
                 />
               </motion.button>
@@ -81,7 +86,10 @@ const Header = () => {
             <div className="w-6 h-6 flex flex-col justify-between">
               <motion.span
                 className="w-full h-0.5 bg-white block"
-                animate={{ rotate: isMobileMenuOpen ? 45 : 0, y: isMobileMenuOpen ? 8 : 0 }}
+                animate={{
+                  rotate: isMobileMenuOpen ? 45 : 0,
+                  y: isMobileMenuOpen ? 8 : 0,
+                }}
               />
               <motion.span
                 className="w-full h-0.5 bg-white block"
@@ -89,7 +97,10 @@ const Header = () => {
               />
               <motion.span
                 className="w-full h-0.5 bg-white block"
-                animate={{ rotate: isMobileMenuOpen ? -45 : 0, y: isMobileMenuOpen ? -8 : 0 }}
+                animate={{
+                  rotate: isMobileMenuOpen ? -45 : 0,
+                  y: isMobileMenuOpen ? -8 : 0,
+                }}
               />
             </div>
           </motion.button>
@@ -97,11 +108,11 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         <motion.div
-          className={`md:hidden mt-4 ${isMobileMenuOpen ? 'block' : 'hidden'}`}
+          className={`md:hidden mt-4 ${isMobileMenuOpen ? "block" : "hidden"}`}
           initial={{ opacity: 0, height: 0 }}
-          animate={{ 
+          animate={{
             opacity: isMobileMenuOpen ? 1 : 0,
-            height: isMobileMenuOpen ? 'auto' : 0
+            height: isMobileMenuOpen ? "auto" : 0,
           }}
           transition={{ duration: 0.3 }}
         >
